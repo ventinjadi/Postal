@@ -1,1 +1,2 @@
 # Postal
+PWA pessoal de experiências e viagens, em português. Publique a pasta na raiz de um site HTTPS (por exemplo GitHub Pages, branch main / root). O armazenamento usa IndexedDB local no navegador; não há autenticação ou sincronização em nuvem. Exporte backups em Configurações antes de trocar de aparelho ou limpar dados. Fotos são reduzidas para até 1400 px, até 8 por memória. O serviço offline depende da primeira abertura online.
