@@ -1,9 +1,8 @@
 # Postal
-PWA pessoal de experiências e viagens. Login por e-mail e senha no Supabase; tabela postal_state isolada por usuário com RLS. 
+PWA pessoal de experiências e viagens. Login por e-mail e senha no Supabase, dados isolados por RLS.
 ## Google Drive
-1. Ative Google Drive API no projeto Google Cloud.
-2. Crie OAuth Client ID de aplicativo Web e autorize a origem https://ventinjadi.github.io (sem /Postal).
-3. Se o app estiver em teste, inclua o próprio e-mail como test user. Copie somente o Client ID para Configurações > Google Drive no Postal e autorize.
-4. O app usa Google Identity Services com escopo drive.file. O token é mantido somente na memória e expira; reconecte quando solicitado.
-Fotos originais e anexos (PDF/imagem, até 20 MB por arquivo) são enviados ao Drive privado, organizados em Postal/ano/categoria/experiência. IDs são sincronizados pelo Supabase; fotos podem ser armazenadas em cache local para visualização offline. Remover uma referência não apaga o arquivo do Drive. Se cancelar um formulário após upload, os arquivos já enviados ficam preservados no Drive. Para migrar fotos legadas, conecte o Drive e use Migrar fotos antigas nas configurações. Exporte um backup antes; fotos antigas já comprimidas não recuperam a resolução original. Backup JSON após migração contém referências, não os arquivos binários do Drive.
-Publicação GitHub Pages: main / root.
+Ative Google Drive API; no OAuth Web Client adicione a origem https://ventinjadi.github.io e o URI de redirecionamento https://xnqhbicvmjzqxzqnatqp.supabase.co/functions/v1/postal-drive.
+Configure os segredos POSTAL_GOOGLE_CLIENT_ID, POSTAL_GOOGLE_CLIENT_SECRET e POSTAL_DRIVE_ENCRYPTION_KEY (aleatório, pelo menos 32 caracteres) nas Edge Functions do Supabase. Nunca coloque esses segredos no GitHub ou no frontend. Não troque a chave de criptografia sem migrar as credenciais. A função postal-drive valida a sessão Supabase, usa state de uso único e PKCE, armazena refresh tokens criptografados e retorna tokens de acesso temporários somente ao usuário autenticado. O callback público valida o state; as tabelas de credenciais não são acessíveis ao cliente.
+Conecte uma vez em Configurações. A renovação automática funciona enquanto a autorização Google permanecer válida. Em modo Testing, refresh tokens de apps externos com drive.file expiram em sete dias; use In production para evitar essa expiração específica.
+Fotos originais e anexos (PDF/imagem, até 20 MB por arquivo) vão ao Drive privado em Postal/ano/categoria/experiência. O Supabase guarda referências; fotos podem ficar em cache local. Arquivos removidos do Postal permanecem no Drive. Use Migrar fotos antigas após conectar. Backups JSON contêm referências e não os binários já enviados.
+Publicação: GitHub Pages, main / root.
